@@ -1,0 +1,40 @@
+{
+    "name":  "adminshield",
+    "version":  "1.0.0",
+    "description":  "AdminShield - UK SME Admin AI",
+    "main":  "main.js",
+    "scripts":  {
+                    "start":  "electron .",
+                    "dist":  "electron-builder"
+                },
+    "build":  {
+                  "appId":  "co.uk.adminshield.app",
+                  "productName":  "AdminShield",
+                  "copyright":  "Copyright 2026 AdminShield",
+                  "icon":  "assets/icon.png",
+                  "win":  {
+                              "target":  "portable",
+                              "icon":  "assets/icon.ico",
+                              "signAndEditExecutable":  false
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "AdminShield"
+                           },
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "assets/**"
+                            ],
+                  "directories":  {
+                                      "output":  "dist"
+                                  }
+              },
+    "devDependencies":  {
+                            "electron":  "^28.0.0",
+                            "electron-builder":  "^24.0.0"
+                        }
+}
